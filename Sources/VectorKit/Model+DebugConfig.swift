@@ -6,10 +6,10 @@
 //
 
 import SwiftUI
-import CoreTools
-import ViewTools
+//import CoreTools
+//import ViewTools
 import ColourTools
-import BaseTools
+//import BaseTools
 
 public struct PathDebugConfig {
   

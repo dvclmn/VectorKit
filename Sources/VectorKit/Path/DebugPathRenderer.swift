@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import ColourTools
+//import ColourTools
 
 public struct PathDebugRenderer {
   let result: PathDebugResult

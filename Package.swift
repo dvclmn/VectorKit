@@ -1,27 +1,32 @@
 // swift-tools-version: 6.3
-// The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
 let package = Package(
-    name: "VectorKit",
-    products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
-        .library(
-            name: "VectorKit",
-            targets: ["VectorKit"]
-        ),
-    ],
-    targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
-        .target(
-            name: "VectorKit"
-        ),
-        .testTarget(
-            name: "VectorKitTests",
-            dependencies: ["VectorKit"]
-        ),
-    ],
-    swiftLanguageModes: [.v6]
+  name: "VectorKit",
+  platforms: [
+    .macOS(.v14)
+  ],
+  products: [
+    .library(
+      name: "VectorKit",
+      targets: ["VectorKit"],
+    )
+  ],
+  dependencies: [
+    .package(url: "https://github.com/dvclmn/ToolKit", .upToNextMinor(from: "0.2.0"))
+  ],
+  targets: [
+    .target(
+      name: "VectorKit",
+      dependencies: [
+        .product(name: "ColourTools", package: "ToolKit")
+      ],
+    ),
+    .testTarget(
+      name: "VectorKitTests",
+      dependencies: ["VectorKit"],
+    ),
+  ],
+  swiftLanguageModes: [.v6],
 )

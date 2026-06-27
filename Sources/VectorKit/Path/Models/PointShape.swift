@@ -3,14 +3,16 @@
 //  BaseHelpers
 //
 //  Created by Dave Coleman on 12/7/2025.
-import CoreTools
-import ViewTools
-import BaseTools
+//import CoreTools
+//import ViewTools
+//import BaseTools
 import SwiftUI
 
-public enum PointShape: String, Pickable, Sendable, Hashable, Identifiable, CaseIterable, Codable {
+// Should try making this not directly dependent on Pickable etc,
+// if I can avoid it?
+public enum PointShape: String, Sendable, Hashable, Identifiable, CaseIterable, Codable {
   
-  public static let pickerLabel: LabelDescriptor = "Point Shape"
+//  public static let pickerLabel: LabelDescriptor = "Point Shape"
   
   case square
   case circle
