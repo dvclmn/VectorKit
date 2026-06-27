@@ -20,6 +20,9 @@ let package = Package(
     .target(
       name: "VectorKit",
       dependencies: [
+        // TODO: Consider light VectorKit wrapper for UnitPoint, so it's not
+        // so tied to SwiftUI
+        .product(name: "ViewTools", package: "ToolKit"),
         .product(name: "StringTools", package: "ToolKit"),
         .product(name: "ColourTools", package: "ToolKit")
       ],

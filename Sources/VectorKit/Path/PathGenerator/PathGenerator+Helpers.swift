@@ -28,23 +28,27 @@ extension PathGenerator {
       case .linear:
         processLinear(shouldDropFirst: true, path: &path, stamped: stamper)
 
-      case .cubic(let tension):
-        processCubic(tension: tension, path: &path, stamped: stamper)
-
-      case .quadratic(let midpoint, let bias):
-        processQuadratic(
-          midpoint: midpoint,
-          cornerBias: bias,
+      case .cubic(let config):
+        processCubic(
+          tension: config.tension,
           path: &path,
           stamped: stamper
         )
 
-      case .catmullRom(let variant, let tension, let samples):
+      case .quadratic(let config):
+        processQuadratic(
+          midpoint: config.midpoint,
+          cornerBias: config.cornerBias,
+          path: &path,
+          stamped: stamper
+        )
+
+      case .catmullRom(let config):
         catmullRomAlt02(
-          variant: variant,
-          tension: tension,
+          variant: config.variant,
+          tension: config.tension,
           closed: false,
-          samples: samples,
+          samples: config.samples,
           path: &path,
           stamped: stamper
         )
