@@ -5,12 +5,12 @@
 //  Created by Dave Coleman on 19/1/2026.
 //
 
-import BaseTools
+//import BaseTools
 import ColourTools
-import CoreTools
+//import CoreTools
 import Foundation
 import StringTools
-import ViewTools
+//import ViewTools
 
 public struct StrokeConfig: Sendable, Hashable, Codable {
   public let colour: RGBColour

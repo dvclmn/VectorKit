@@ -20,6 +20,7 @@ let package = Package(
     .target(
       name: "VectorKit",
       dependencies: [
+        .product(name: "StringTools", package: "ToolKit"),
         .product(name: "ColourTools", package: "ToolKit")
       ],
     ),

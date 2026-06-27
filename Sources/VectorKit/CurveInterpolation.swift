@@ -9,7 +9,7 @@ import CasePaths
 import EnumMacros
 import CoreTools
 import ViewTools
-import BaseTools
+//import BaseTools
 import SwiftUI
 
 /// Defines the interpolation method for creating smooth paths from discrete points
