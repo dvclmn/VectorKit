@@ -1,6 +1,6 @@
 //
 //  Model+DebugResult.swift
-//  BaseHelpers
+//  ToolKit
 //
 //  Created by Dave Coleman on 12/7/2025.
 //

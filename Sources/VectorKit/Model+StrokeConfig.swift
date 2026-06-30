@@ -1,6 +1,6 @@
 //
 //  Model+StrokeStyle.swift
-//  BaseHelpers
+//  ToolKit
 //
 //  Created by Dave Coleman on 19/1/2026.
 //

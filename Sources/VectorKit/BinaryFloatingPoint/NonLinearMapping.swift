@@ -1,6 +1,6 @@
 //
 //  MappingCurve.swift
-//  BaseHelpers
+//  ToolKit
 //
 //  Created by Dave Coleman on 24/8/2025.
 //

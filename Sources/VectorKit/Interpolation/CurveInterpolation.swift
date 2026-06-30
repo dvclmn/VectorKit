@@ -1,29 +1,17 @@
 //
 //  CurveInterpolation.swift
-//  BaseHelpers
+//  ToolKit
 //
 //  Created by Dave Coleman on 27/1/2026.
 //
 
-//import CasePaths
-//import EnumMacros
-//import CoreTools
-//import ViewTools
-//import BaseTools
 import SwiftUI
 
 public enum CurveInterpolation: Sendable, Equatable, Codable, Hashable {
 
-  //  public static let allCases: [Self] = [
-  //    .linear,
-  //    .cubic(),
-  //    .quadratic(),
-  //    .catmullRom()
-  //  ]
-
   case linear
-  case cubic(Cubic = .init())
-  case quadratic(Quadratic = .init())
+  case cubic(CubicSettings = .init())
+  case quadratic(QuadraticSettings = .init())
   case catmullRom(CatmullRomSettings = .init())
 
   public var displayName: String {
@@ -46,58 +34,18 @@ extension CurveInterpolation {
     case catmullRom
 
     public var id: String { rawValue }
-    //    public var displayName: String { rawValue.capitalized }
-    public var name: String {
+    
+    public var displayName: String {
       switch self {
         case .linear, .cubic, .quadratic: rawValue.capitalized
         case .catmullRom: "Catmull-Rom"
-        
+
       }
     }
   }
 }
 
 // MARK: - Interpolation types
-extension CurveInterpolation {
-
-  public struct Cubic: Sendable, Equatable, Codable, Hashable {
-    public var tension: CGFloat
-
-    public init(tension: CGFloat = 0) {
-      self.tension = tension
-    }
-  }
-
-  public struct Quadratic: Sendable, Equatable, Codable, Hashable {
-    public var midpoint: Double
-    public var cornerBias: Double
-
-    public init(
-      midpoint: Double = 0.5,
-      cornerBias: Double = 0.5,
-    ) {
-      self.midpoint = midpoint
-      self.cornerBias = cornerBias
-    }
-  }
-
-  public struct CatmullRomSettings: Sendable, Equatable, Codable, Hashable {
-    public var variant: CatmullRom.Variant
-    public var tension: CGFloat
-    public var samples: Int
-
-    public init(
-      variant: CatmullRom.Variant = .centripetal,
-      tension: CGFloat = 0.5,
-      samples: Int = 14,
-    ) {
-      self.variant = variant
-      self.tension = tension
-      self.samples = samples
-    }
-  }
-
-}
 
 /// Defines the interpolation method for creating smooth paths from discrete points
 /// Note: See Swift Charts `InterpolationMethod`, possibly helpful

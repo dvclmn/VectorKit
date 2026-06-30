@@ -1,6 +1,6 @@
 //
 //  PathBuilder.swift
-//  BaseHelpers
+//  ToolKit
 //
 //  Created by Dave Coleman on 29/1/2026.
 //

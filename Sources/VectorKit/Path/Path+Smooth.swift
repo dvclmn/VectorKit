@@ -1,6 +1,6 @@
 //
 //  Path+Smooth.swift
-//  BaseHelpers
+//  ToolKit
 //
 //  Created by Dave Coleman on 17/1/2026.
 //

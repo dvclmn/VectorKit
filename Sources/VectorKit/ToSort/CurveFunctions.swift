@@ -1,6 +1,6 @@
 //
 //  ValueCurveType.swift
-//  BaseHelpers
+//  ToolKit
 //
 //  Created by Dave Coleman on 15/5/2025.
 //

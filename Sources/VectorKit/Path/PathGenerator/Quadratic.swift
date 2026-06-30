@@ -1,6 +1,6 @@
 //
 //  Quadratic.swift
-//  BaseHelpers
+//  ToolKit
 //
 //  Created by Dave Coleman on 4/2/2026.
 //
