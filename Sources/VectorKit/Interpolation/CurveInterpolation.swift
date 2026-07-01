@@ -8,7 +8,6 @@
 import SwiftUI
 
 public enum CurveInterpolation: Sendable, Equatable, Codable, Hashable {
-
   case linear
   case cubic(CubicSettings = .init())
   case quadratic(QuadraticSettings = .init())
