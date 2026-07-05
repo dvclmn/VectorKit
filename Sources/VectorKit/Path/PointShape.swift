@@ -3,17 +3,12 @@
 //  ToolKit
 //
 //  Created by Dave Coleman on 12/7/2025.
-//import CoreTools
-//import ViewTools
-//import BaseTools
+//
+
 import SwiftUI
 
-// Should try making this not directly dependent on Pickable etc,
-// if I can avoid it?
 public enum PointShape: String, Sendable, Hashable, Identifiable, CaseIterable, Codable {
-  
-//  public static let pickerLabel: LabelDescriptor = "Point Shape"
-  
+
   case square
   case circle
   case cross
@@ -31,7 +26,6 @@ public enum PointShape: String, Sendable, Hashable, Identifiable, CaseIterable, 
       case .cross: "circle.fill"
       case .triangle: "circle.fill"
       case .none: "circle.slash"
-    //        case .diamond: "diamond.fill"
     }
   }
 }

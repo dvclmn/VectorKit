@@ -9,7 +9,6 @@ import ColourTools
 import SwiftUI
 
 public struct PathDebugConfig {
-
   public let lineStyle: LineStyle
   public let fillColour: RGBColour
   public let labelFontSize: CGFloat
@@ -27,17 +26,20 @@ public struct PathDebugConfig {
 
 extension PathDebugConfig {
   public struct LineStyle {
-    public let fillColour: RGBColour
-    public let strokeColour: RGBColour
+//    public let fillColour: RGBColour
+//    public let strokeColour: RGBColour
+    public let colour: RGBColour
     public let lineWidth: CGFloat
 
     public init(
-      fillColour: RGBColour = .green,
-      strokeColour: RGBColour = .cyan,
+      colour: RGBColour = .brown,
+//      fillColour: RGBColour = .green,
+//      strokeColour: RGBColour = .cyan,
       lineWidth: CGFloat = 1,
     ) {
-      self.fillColour = fillColour
-      self.strokeColour = strokeColour
+      self.colour = colour
+//      self.fillColour = fillColour
+//      self.strokeColour = strokeColour
       self.lineWidth = lineWidth
     }
   }

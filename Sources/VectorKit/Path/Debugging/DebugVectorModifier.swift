@@ -9,19 +9,13 @@
 import SwiftUI
 
 // TODO: Not sure if useful, need to inspect, then keep or remove
-public struct DebugVectorModifier: ViewModifier {
+struct DebugVectorModifier: ViewModifier {
 
   let colour: Color
   let startPoint: CGPoint?
   let endPoint: CGPoint?
 
-  public init(colour: Color, startPoint: CGPoint?, endPoint: CGPoint?) {
-    self.colour = colour
-    self.startPoint = startPoint
-    self.endPoint = endPoint
-  }
-
-  public func body(content: Content) -> some View {
+  func body(content: Content) -> some View {
     GeometryReader { proxy in
       ZStack {
         content
@@ -83,10 +77,10 @@ public struct DebugVectorModifier: ViewModifier {
 }
 
 extension View {
-  public func debugPoints(
+  public func debugVectorLine(
     colour: Color,
     startPoint: CGPoint?,
-    endPoint: CGPoint?
+    endPoint: CGPoint?,
   ) -> some View {
     self.modifier(DebugVectorModifier(colour: colour, startPoint: startPoint, endPoint: endPoint))
   }
