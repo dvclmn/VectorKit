@@ -22,6 +22,7 @@ struct DebugVectorModifier: ViewModifier {
 
         if let start = startPoint, let end = endPoint {
           Canvas { context, size in
+            
             // Draw the vector line
             var path = Path()
             path.move(to: start)
@@ -58,7 +59,7 @@ struct DebugVectorModifier: ViewModifier {
     }
   }
 
-  /// Helper to calculate angle in degrees
+  // Helper to calculate angle in degrees
   private func angleBetween(from: CGPoint?, to: CGPoint?) -> CGFloat? {
     guard let from = from, let to = to else { return nil }
     let dx = to.x - from.x
@@ -67,7 +68,7 @@ struct DebugVectorModifier: ViewModifier {
     return radians * 180 / .pi
   }
 
-  /// Helper to position the label at the midpoint
+  // Helper to position the label at the midpoint
   private func positionForLabel(from: CGPoint?, to: CGPoint?) -> CGPoint {
     guard let from = from, let to = to else {
       return CGPoint(x: 0, y: 0)
