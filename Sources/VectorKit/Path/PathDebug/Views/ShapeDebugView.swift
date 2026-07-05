@@ -8,7 +8,7 @@
 import SwiftUI
 
 public struct ShapeDebug<S: Shape>: View {
-
+  @Environment(\.controlSize) private var controlSize
   public let shape: S
   public let config: PathDebugConfig
 
@@ -26,7 +26,9 @@ public struct ShapeDebug<S: Shape>: View {
       .overlay {
         GeometryReader { proxy in
           let rect = proxy.frame(in: .local)
-          let result = shape.path(in: rect).analyse()
+          let result = shape.path(in: rect).analyse(
+            pointSize: .init(from: controlSize)
+          )
           PathDebugRenderer(
             result: result,
             config: config,

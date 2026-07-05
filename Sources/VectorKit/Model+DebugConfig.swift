@@ -5,14 +5,11 @@
 //  Created by Dave Coleman on 12/7/2025.
 //
 
-import SwiftUI
-//import CoreTools
-//import ViewTools
 import ColourTools
-//import BaseTools
+import SwiftUI
 
 public struct PathDebugConfig {
-  
+
   public let lineStyle: LineStyle
   public let fillColour: RGBColour
   public let labelFontSize: CGFloat
@@ -33,11 +30,11 @@ extension PathDebugConfig {
     public let fillColour: RGBColour
     public let strokeColour: RGBColour
     public let lineWidth: CGFloat
-    
+
     public init(
-      fillColour: RGBColour = .aliceblue,
+      fillColour: RGBColour = .green,
       strokeColour: RGBColour = .cyan,
-      lineWidth: CGFloat = 1
+      lineWidth: CGFloat = 1,
     ) {
       self.fillColour = fillColour
       self.strokeColour = strokeColour

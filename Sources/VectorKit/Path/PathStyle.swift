@@ -5,6 +5,7 @@
 //  Created by Dave Coleman on 19/1/2026.
 //
 
+import ColourTools
 import SwiftUI
 
 /// Path style with optional stamping effect
@@ -27,12 +28,13 @@ extension PathStyle {
 
   public static let lineStamped: Self = .init(
     interpolation: .linear,
-    stamped: PointStyle(shape: .circle, radius: 3.0),
+    stamped: PointStyle(shape: .circle, radius: 3.0, colour: .azure),
   )
 
   public static func stamped(
     shape: PointShape,
     radius: Double,
+    colour: RGBColour,
     interpolation: CurveInterpolation = .quadratic(),
   ) -> Self {
     Self.init(
@@ -40,6 +42,8 @@ extension PathStyle {
       stamped: .init(
         shape: shape,
         radius: radius,
+        colour: colour,
+
       ),
     )
   }

@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-public enum DebugPathElement: Hashable, CaseIterable {
+public enum PathDebugElement: Hashable, CaseIterable {
   case nodeMove
   case nodeLine
   case controlBezier
@@ -34,11 +34,10 @@ public enum DebugPathElement: Hashable, CaseIterable {
       case .connection, .close: .cross
     }
   }
-  
-  var isLabelled: Bool {
+
+  var isLabeled: Bool {
     switch self {
       case .nodeMove, .nodeLine: true
-//      case .nodeMove, .nodeLine, .controlBezier, .controlQuad: true
       default: false
     }
   }
@@ -56,24 +55,39 @@ public enum DebugPathElement: Hashable, CaseIterable {
 
 }
 
-public struct PathDebugElements: OptionSet, Sendable {
-  public init(rawValue: Int) {
-    self.rawValue = rawValue
-  }
-  public let rawValue: Int
-  
-  public static let nodes = Self(rawValue: 1 << 0)
-  public static let controlPoints = Self(rawValue: 1 << 1)
-  public static let stroke = Self(rawValue: 1 << 2)
-  public static let fill = Self(rawValue: 1 << 3)
-  public static let labels = Self(rawValue: 1 << 4)
-  public static let all: Self = [.nodes, .controlPoints, .stroke, .fill, .labels]
-}
+//extension PathDebugElement {
+//  public struct Set: OptionSet, Sendable {
+//    public init(rawValue: Int) {
+//      self.rawValue = rawValue
+//    }
+//    public let rawValue: Int
+//    
+//    public static let nodes = Self(rawValue: 1 << 0)
+//    public static let controlPoints = Self(rawValue: 1 << 1)
+//    public static let stroke = Self(rawValue: 1 << 2)
+//    public static let fill = Self(rawValue: 1 << 3)
+//    public static let labels = Self(rawValue: 1 << 4)
+//    public static let all: Self = [.nodes, .controlPoints, .stroke, .fill, .labels]
+//  }
+//  
+//}
 
 public enum PointSize: CGFloat {
   case mini = 2
   case small = 4
-  case normal = 6
+  case regular = 6
   case large = 10
-  case huge = 14
+  case extraLarge = 14
+  
+  public init(from controlSize: ControlSize) {
+    self = switch controlSize {
+      case .mini: .mini
+      case .small: .small
+      case .regular: .regular
+      case .large: .large
+      case .extraLarge: .extraLarge
+      @unknown default: .regular
+    }
+  }
 }
+

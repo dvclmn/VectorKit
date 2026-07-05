@@ -15,11 +15,12 @@ struct PathDebugExampleView: View {
         .foregroundStyle(.white)
 
       ShapeDebug {
-        Rectangle()
-        //        SwiftBird()
+        //        Rectangle()
+        SwiftBird()
         //        RoundedRectangle(cornerRadius: 40)
         //          .fill(.blue)
       }
+      .controlSize(.small)
       .frame(width: 300, height: 200)
 
       Text("CanvasPathDebug")

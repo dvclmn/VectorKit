@@ -10,7 +10,7 @@ import SwiftUI
 public struct PathDebugResult {
   public let original: Path
   public let debugPaths: DebugPaths
-  public let labelPoints: [LabelledPoint]
+  public let labelPoints: [LabeledPoint]
   
   public var connections: Path { debugPaths[.connection] ?? Path() }
   public var nodes: Path {
@@ -27,8 +27,8 @@ public struct PathDebugResult {
   }
 }
 
-public struct LabelledPoint: Identifiable {
+public struct LabeledPoint: Identifiable {
   public let id = UUID()
   public let point: CGPoint
-  public let element: DebugPathElement
+  public let element: PathDebugElement
 }

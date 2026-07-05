@@ -5,12 +5,9 @@
 //  Created by Dave Coleman on 19/1/2026.
 //
 
-//import BaseTools
 import ColourTools
-//import CoreTools
 import Foundation
 import StringTools
-//import ViewTools
 
 public struct StrokeConfig: Sendable, Hashable, Codable {
   public let colour: RGBColour
@@ -39,7 +36,7 @@ extension StrokeConfig {
     Self(
       .brown,
       lineWidth: 2,
-      style: .stamped(shape: .circle, radius: 30),
+      style: .stamped(shape: .circle, radius: 30, colour: .aliceblue),
     )
   }
 }

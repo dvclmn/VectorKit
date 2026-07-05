@@ -1,5 +1,5 @@
 //
-//  Model+DebugPathInfo.swift
+//  Model+PathDebugInfo.swift
 //  ToolKit
 //
 //  Created by Dave Coleman on 12/7/2025.
@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-public struct DebugPathInfo {
-  let pointsToMark: [(DebugPathElement, CGPoint)]
+public struct PathDebugInfo {
+  let pointsToMark: [(PathDebugElement, CGPoint)]
   let connection: (from: CGPoint, to: CGPoint, controlPoints: [CGPoint])?
   let newLastPoint: CGPoint?
   

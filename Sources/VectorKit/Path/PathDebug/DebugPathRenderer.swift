@@ -1,12 +1,11 @@
 //
-//  DebugPathRenderer.swift
+//  PathDebugRenderer.swift
 //  ToolKit
 //
 //  Created by Dave Coleman on 12/7/2025.
 //
 
 import SwiftUI
-//import ColourTools
 
 public struct PathDebugRenderer {
   let result: PathDebugResult
@@ -17,7 +16,7 @@ public struct PathDebugRenderer {
     context.stroke(
       result.original,
       with: .color(config.lineStyle.fillColour.toColour),
-      lineWidth: config.lineStyle.lineWidth)
+      lineWidth: config.lineStyle.lineWidth,)
 
     /// Draw paths and points
     for (element, path) in result.debugPaths {
@@ -33,7 +32,7 @@ public struct PathDebugRenderer {
     }
 
     /// Draw coordinate labels
-    for label in result.labelPoints where label.element.isLabelled {
+    for label in result.labelPoints where label.element.isLabeled {
       // TODO: Need to bring this back
       //      context.drawDebugText(
       //        label.point.debugDescription,
@@ -56,15 +55,15 @@ public struct PathDebugRenderer {
 
       /// Connection lines
       result.connections
-        .stroke(DebugPathElement.connection.displayColour, lineWidth: config.lineStyle.lineWidth)
+        .stroke(PathDebugElement.connection.displayColour, lineWidth: config.lineStyle.lineWidth)
 
       /// Control points
       result.controlPoints
-        .fill(DebugPathElement.controlBezier.displayColour)
+        .fill(PathDebugElement.controlBezier.displayColour)
 
       /// Node points
       result.nodes
-        .fill(DebugPathElement.nodeLine.displayColour)
+        .fill(PathDebugElement.nodeLine.displayColour)
     }
   }
 }
