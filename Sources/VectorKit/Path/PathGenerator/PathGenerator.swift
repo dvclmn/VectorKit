@@ -15,12 +15,6 @@ public struct PathGenerator {
   }
 }
 
-package typealias Stamper = (
-  _ index: Int?,
-  _ point: CGPoint,
-  _ path: inout Path
-) -> Void
-
 // MARK: - Create and return New Path
 extension PathGenerator {
   /// Creates a path from a collection of points using the specified interpolation method

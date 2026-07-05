@@ -7,6 +7,12 @@
 
 import SwiftUI
 
+package typealias Stamper = (
+  _ index: Int?,
+  _ point: CGPoint,
+  _ path: inout Path
+) -> Void
+
 extension PathGenerator {
   /// Allows injecting stamping behaviour (adding shapes at points in a path)
   /// without the path processors needing to know anything about the stamping logic itself.
