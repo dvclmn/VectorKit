@@ -8,6 +8,7 @@
 import SwiftUI
 
 public struct SwiftBird: Shape {
+  public init(){}
   public func path(in rect: CGRect) -> Path {
     let size = min(rect.width, rect.height)
     var path = Path()

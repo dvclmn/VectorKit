@@ -12,6 +12,7 @@ public struct PointStyle: Sendable, Codable, Equatable, Hashable {
   public var shape: PointShape
   public var radius: Double
   public var colourMix: ColourMix
+  public var colours: [RGBColour]
 
   public init(
     shape: PointShape = .circle,
