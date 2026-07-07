@@ -15,7 +15,7 @@ public struct PathDebugRenderer {
   public func draw(in context: GraphicsContext) {
     context.stroke(
       result.original,
-      with: .color(config.lineStyle.colour.toColour),
+      with: .color(config.lineStyle.baseColour?.toColour ?? .primary),
       lineWidth: config.lineStyle.lineWidth)
 
     /// Draw paths and points
@@ -51,7 +51,7 @@ public struct PathDebugRenderer {
     ZStack {
       /// Original path
       result.original
-        .stroke(config.lineStyle.colour.toColour, lineWidth: config.lineStyle.lineWidth)
+        .stroke(config.lineStyle.baseColour?.toColour ?? .primary, lineWidth: config.lineStyle.lineWidth)
 
       /// Connection lines
       result.connections

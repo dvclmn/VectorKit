@@ -12,7 +12,6 @@
 import ColourTools
 
 public struct LineStyle: Codable, Sendable, Equatable, Hashable {
-
   public var colours: [RGBColour]
   public var lineWidth: Double
   public var dashes: Int

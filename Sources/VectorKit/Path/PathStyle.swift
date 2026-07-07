@@ -28,7 +28,7 @@ extension PathStyle {
 
   public static let lineStamped: Self = .init(
     interpolation: .linear,
-    stamped: PointStyle(shape: .circle, radius: 3.0, colour: .azure),
+    stamped: PointStyle(colour: .azure, shape: .circle, radius: 3.0),
   )
 
   public static func stamped(
@@ -40,9 +40,9 @@ extension PathStyle {
     Self.init(
       interpolation: interpolation,
       stamped: .init(
+        colour: colour,
         shape: shape,
         radius: radius,
-        colour: colour,
 
       ),
     )

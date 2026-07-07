@@ -9,47 +9,57 @@ import ColourTools
 import Foundation
 
 public struct PointStyle: Sendable, Codable, Equatable, Hashable {
+  public var colours: [RGBColour]
   public var shape: PointShape
   public var radius: Double
-  public var colourMix: ColourMix
-  public var colours: [RGBColour]
+  //  public var colourMix: ColourMix
 
   public init(
+    colours: [RGBColour],
     shape: PointShape = .circle,
-    radius: Double = 9.0,
-    colourMix: ColourMix,
+    radius: Double,
   ) {
+    self.colours = colours
     self.shape = shape
     self.radius = radius
-    self.colourMix = colourMix
+    //    self.colourMix = colourMix
   }
 
   public init(
-    shape: PointShape = .circle,
-    radius: Double = 9.0,
     colour: RGBColour,
-    colourSecondary: RGBColour? = .purple,
-    colourMixStrength: Double = 3.5,
+    shape: PointShape = .circle,
+    radius: Double,
   ) {
-    self.shape = shape
-    self.radius = radius
-    self.colourMix = .init(
-      primary: colour,
-      secondary: colourSecondary,
-      strength: colourMixStrength
-    )
+    self.init(colours: [colour], shape: shape, radius: radius)
+    //    self.colourMix = colourMix
   }
+
+  //  public init(
+  //    shape: PointShape = .circle,
+  //    radius: Double = 9.0,
+  //    colour: RGBColour,
+  //    colourSecondary: RGBColour? = .purple,
+  //    colourMixStrength: Double = 3.5,
+  //  ) {
+  //    self.shape = shape
+  //    self.radius = radius
+  //    self.colourMix = .init(
+  //      primary: colour,
+  //      secondary: colourSecondary,
+  //      strength: colourMixStrength
+  //    )
+  //  }
 }
 
 extension PointStyle {
-  public var baseColour: RGBColour { colourMix.primary }
-  
+  //  public var baseColour: RGBColour { colourMix.primary }
+  public var baseColour: RGBColour? { colours.first }
+
   public static var example: Self {
     .init(
+      colour: .purple,
       shape: .circle,
       radius: 3.0,
-      colour: .purple,
-      colourSecondary: .orange,
     )
   }
 }

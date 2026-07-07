@@ -14,7 +14,7 @@ public struct PathDebugConfig {
   public let labelFontSize: CGFloat
 
   public init(
-    lineStyle: LineStyle = .init(),
+    lineStyle: LineStyle = .init(colour: .brown, lineWidth: 1.0),
     fillColour: RGBColour = .orange,
     labelFontSize: CGFloat = 11,
   ) {
