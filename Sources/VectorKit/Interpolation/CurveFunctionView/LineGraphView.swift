@@ -17,7 +17,7 @@ public struct LineGraphView: View {
   let barWidth: CGFloat
   let colour: Color
   let contrastColour: Color
-  //  let colour: CodableColour
+  //  let colour: ColourDescriptor
   public var body: some View {
 
     Canvas {

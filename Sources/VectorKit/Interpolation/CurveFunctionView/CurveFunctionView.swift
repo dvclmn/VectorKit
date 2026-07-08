@@ -20,7 +20,7 @@
 //  let curve: CurveFunction
 //  let ease: EaseDirection
 //  let strength: CGFloat
-//  let colour: CodableColour
+//  let colour: ColourDescriptor
 //  let components: CurveVisualComponent
 //
 //  private let numbersHeight: CGFloat = Styles.sizeMedium
@@ -32,7 +32,7 @@
 //    curve: CurveFunction = .cubic,
 //    ease: EaseDirection = .in,
 //    strength: CGFloat = 1.8,
-//    colour: CodableColour,
+//    colour: ColourDescriptor,
 //    components: CurveVisualComponent = .all
 //  ) {
 //    self.steps = steps

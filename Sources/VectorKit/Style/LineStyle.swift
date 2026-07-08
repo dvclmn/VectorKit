@@ -11,8 +11,9 @@
 
 import ColourTools
 
-public struct LineStyle: Codable, Sendable, Equatable, Hashable {
-  public var colours: [RGBColour]
+public struct LineStyle: Codable, Sendable, Equatable, Hashable, ColourStylable {
+  public var style: ColourStyle
+//  public var colours: [RGBColour]
   public var lineWidth: Double
   public var dashes: Int
   public var dashGap: Double?
@@ -20,13 +21,15 @@ public struct LineStyle: Codable, Sendable, Equatable, Hashable {
   //  public var colourMix: ColourMix
 
   public init(
-    colours: [RGBColour],
+    style: ColourStyle,
+//    colours: [RGBColour],
     lineWidth: Double,
     dashes: Int? = nil,
     dashGap: Double? = nil,
     dashPhase: Double? = nil,
   ) {
-    self.colours = colours
+    self.style = style
+//    self.colours = colours
     self.lineWidth = lineWidth
     self.dashes = dashes ?? 0
     self.dashGap = dashGap
@@ -41,7 +44,8 @@ public struct LineStyle: Codable, Sendable, Equatable, Hashable {
     dashPhase: Double? = nil,
   ) {
     self.init(
-      colours: [colour],
+      style: .solid(.rgb(colour)),
+//      colours: [colour],
       lineWidth: lineWidth,
       dashes: dashes,
       dashGap: dashGap,
@@ -51,7 +55,7 @@ public struct LineStyle: Codable, Sendable, Equatable, Hashable {
 }
 
 extension LineStyle {
-  public var baseColour: RGBColour? { colours.first }
+//  public var baseColour: RGBColour? { colours.first }
   public static var example: Self {
     .init(
       colour: .green,

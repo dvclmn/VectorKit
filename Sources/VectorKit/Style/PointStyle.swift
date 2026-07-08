@@ -8,18 +8,21 @@
 import ColourTools
 import Foundation
 
-public struct PointStyle: Sendable, Codable, Equatable, Hashable {
-  public var colours: [RGBColour]
+public struct PointStyle: Sendable, Codable, Equatable, Hashable, ColourStylable {
+//  public var colours: [RGBColour]
+  public var style: ColourStyle
   public var shape: PointShape
   public var radius: Double
   //  public var colourMix: ColourMix
 
   public init(
-    colours: [RGBColour],
+    style: ColourStyle,
+//    colours: [RGBColour],
     shape: PointShape = .circle,
     radius: Double,
   ) {
-    self.colours = colours
+    self.style = style
+//    self.colours = colours
     self.shape = shape
     self.radius = radius
     //    self.colourMix = colourMix
@@ -30,7 +33,8 @@ public struct PointStyle: Sendable, Codable, Equatable, Hashable {
     shape: PointShape = .circle,
     radius: Double,
   ) {
-    self.init(colours: [colour], shape: shape, radius: radius)
+    self.init(style: .solid(.rgb(colour)), shape: shape, radius: radius)
+//    self.init(colours: [colour], shape: shape, radius: radius)
     //    self.colourMix = colourMix
   }
 
@@ -53,7 +57,7 @@ public struct PointStyle: Sendable, Codable, Equatable, Hashable {
 
 extension PointStyle {
   //  public var baseColour: RGBColour { colourMix.primary }
-  public var baseColour: RGBColour? { colours.first }
+//  public var baseColour: RGBColour? { colours.first }
 
   public static var example: Self {
     .init(
