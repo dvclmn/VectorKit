@@ -56,6 +56,9 @@ public struct PointStyle: Sendable, Codable, Equatable, Hashable, ColourStylable
 }
 
 extension PointStyle {
+  
+  
+  
   //  public var baseColour: RGBColour { colourMix.primary }
 //  public var baseColour: RGBColour? { colours.first }
 

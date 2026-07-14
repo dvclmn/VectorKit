@@ -14,7 +14,7 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(url: "https://github.com/dvclmn/ToolKit", .upToNextMinor(from: "0.3.0"))
+    .package(url: "https://github.com/dvclmn/ToolKit", from: "0.3.0")
   ],
   targets: [
     .target(
