@@ -9,6 +9,7 @@ import ColourTools
 import SwiftUI
 
 /// Path style with optional stamping effect
+@available(*, deprecated, message: "")
 public struct PathStyle: Sendable, Codable, Hashable {
   let interpolation: CurveInterpolation
   let stamped: PointStyle?

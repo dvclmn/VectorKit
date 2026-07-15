@@ -8,20 +8,20 @@
 import ColourTools
 
 public struct LineStyle: Codable, Sendable, Equatable, Hashable, ColourStylable {
-  public var style: ColourStyle
+  public var colourStyle: ColourStyle
   public var lineWidth: Double
   public var dashes: Int
   public var dashGap: Double?
   public var dashPhase: Double?
 
   public init(
-    style: ColourStyle,
+    colourStyle: ColourStyle,
     lineWidth: Double,
     dashes: Int? = nil,
     dashGap: Double? = nil,
     dashPhase: Double? = nil,
   ) {
-    self.style = style
+    self.colourStyle = colourStyle
     self.lineWidth = lineWidth
     self.dashes = dashes ?? 0
     self.dashGap = dashGap
@@ -36,7 +36,7 @@ public struct LineStyle: Codable, Sendable, Equatable, Hashable, ColourStylable 
     dashPhase: Double? = nil,
   ) {
     self.init(
-      style: .solid(.rgb(colour)),
+      colourStyle: .solid(.rgb(colour)),
       lineWidth: lineWidth,
       dashes: dashes,
       dashGap: dashGap,

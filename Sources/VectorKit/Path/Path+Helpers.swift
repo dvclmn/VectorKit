@@ -33,10 +33,13 @@ extension Path {
 
   public init(
     fromPoints points: [CGPoint],
-    type: PathStyle = .line,
+    interpolation: CurveInterpolation = .linear,
+    stamping: PointStyle? = nil,
+//    type: PathStyle = .line,
     shouldDropFirst: Bool = true
   ) {
-    self = points.createPath(type: type, shouldDropFirst: shouldDropFirst)
+//    self = points.createPath(type: type, shouldDropFirst: shouldDropFirst)
+    self = points.createPath(interpolation: interpolation, stamped: stamping, shouldDropFirst: shouldDropFirst)
   }
 }
 

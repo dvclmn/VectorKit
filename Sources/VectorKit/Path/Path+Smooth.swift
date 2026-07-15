@@ -8,12 +8,13 @@
 import SwiftUI
 
 extension Array where Element == CGPoint {
-
   public func createPath(
-    type: PathStyle = .line,
+    //    type: PathStyle = .line,
+    interpolation: CurveInterpolation = .linear,
+    stamped: PointStyle? = nil,
     shouldDropFirst: Bool = true,
   ) -> Path {
     var builder = PathGenerator(points: self)
-    return builder.path(withStyle: type)
+    return builder.path(interpolation: interpolation, stamped: stamped)
   }
 }

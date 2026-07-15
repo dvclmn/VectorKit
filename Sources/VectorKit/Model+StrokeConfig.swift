@@ -9,6 +9,7 @@ import ColourTools
 import Foundation
 import StringTools
 
+@available(*, deprecated, message: "Use StampedLineStyle instead.")
 public struct StrokeConfig: Sendable, Hashable, Codable {
   public let colour: RGBColour
   public let lineWidth: CGFloat

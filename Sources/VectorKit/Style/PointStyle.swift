@@ -10,18 +10,18 @@ import Foundation
 
 public struct PointStyle: Sendable, Codable, Equatable, Hashable, ColourStylable {
 //  public var colours: [RGBColour]
-  public var style: ColourStyle
+  public var colourStyle: ColourStyle
   public var shape: PointShape
   public var radius: Double
   //  public var colourMix: ColourMix
 
   public init(
-    style: ColourStyle,
+    colourStyle: ColourStyle,
 //    colours: [RGBColour],
     shape: PointShape = .circle,
     radius: Double,
   ) {
-    self.style = style
+    self.colourStyle = colourStyle
 //    self.colours = colours
     self.shape = shape
     self.radius = radius
@@ -33,7 +33,7 @@ public struct PointStyle: Sendable, Codable, Equatable, Hashable, ColourStylable
     shape: PointShape = .circle,
     radius: Double,
   ) {
-    self.init(style: .solid(.rgb(colour)), shape: shape, radius: radius)
+    self.init(colourStyle: .solid(.rgb(colour)), shape: shape, radius: radius)
 //    self.init(colours: [colour], shape: shape, radius: radius)
     //    self.colourMix = colourMix
   }

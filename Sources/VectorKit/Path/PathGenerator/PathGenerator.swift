@@ -30,11 +30,20 @@ extension PathGenerator {
     return path
   }
 
-  public mutating func path(withStyle style: PathStyle) -> Path {
+  public mutating func path(
+    //    withStyle style: PathStyle
+    interpolation: CurveInterpolation = .linear,
+    stamped: PointStyle? = nil,
+  ) -> Path {
     var path = Path()
-    let stamper = makeStampClosure(from: style.stamped)
-    processPath(with: style.interpolation, stamper: stamper, path: &path)
+    let stamper = makeStampClosure(from: stamped)
+    processPath(with: interpolation, stamper: stamper, path: &path)
     return path
+  }
+
+  @available(*, deprecated, renamed: "path(interpolation:stamped:)")
+  public mutating func path(withStyle style: PathStyle) -> Path {
+    path(interpolation: style.interpolation, stamped: style.stamped)
   }
 }
 

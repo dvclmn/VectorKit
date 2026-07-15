@@ -8,7 +8,6 @@
 import SwiftUI
 
 public enum PointShape: String, Sendable, Hashable, Identifiable, CaseIterable, Codable {
-
   case square
   case circle
   case cross
